@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/services/llm_service.py', encoding='utf-8'\\).read\\(\\)\\); print\\('llm_service.py OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/services/pdf_reader.py', encoding='utf-8'\\).read\\(\\)\\); print\\('pdf_reader.py OK'\\)\")",
+      "Bash(python *)"
+    ]
+  }
+}

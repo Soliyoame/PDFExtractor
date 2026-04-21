@@ -1,0 +1,30 @@
+[project]
+name = "literature-extractor"
+version = "0.1.0"
+description = "Asynchronous pipeline that extracts literature metadata via LLM and persists it."
+requires-python = ">=3.10"
+authors = [{ name = "MIA" }]
+readme = "README.md"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[project.scripts]
+literature-extract = "app.main:cli"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# 依赖从 requirements*.txt 动态读取，避免与 pip 工作流双维护
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+optional-dependencies.dev = { file = ["requirements-dev.txt"] }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
